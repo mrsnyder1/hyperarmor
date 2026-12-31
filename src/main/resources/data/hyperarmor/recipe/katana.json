@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "  B",
+  " I ",
+  "RG "
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:iron_block",
+  "G": "minecraft:gold_ingot",
+  "R": "minecraft:red_dye"
+ },
+ "result": {
+  "id": "hyperarmor:katana",
+  "count": 1
+ }
+}

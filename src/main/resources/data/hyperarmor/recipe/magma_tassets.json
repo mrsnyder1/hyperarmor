@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "VLV",
+  "CSC",
+  "V V"
+ ],
+ "key": {
+  "S": "minecraft:red_wool",
+  "C": "minecraft:chain",
+  "L": "minecraft:leather",
+  "V": "minecraft:magma_block"
+ },
+ "result": {
+  "id": "hyperarmor:magma_tassets",
+  "count": 1
+ }
+}

@@ -1,0 +1,54 @@
+plugins { id 'fabric-loom' version '1.11-SNAPSHOT' }
+
+version = project.mod_version
+group = 'dev.hyperarmor'
+base { archivesName = 'hyperarmor-fabric-1.21.4' }
+
+repositories { mavenCentral() }
+
+loom {
+    runs {
+        client {
+            runDir 'run'
+            vmArgs '-Xmx7G'
+            if (project.hasProperty('autotest')) vmArgs "-Dhyperarmor.autotest=${project.autotest}"
+            programArgs '--width', '1920', '--height', '1080', '--username', 'HyperarmorTest'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation files('libs/Radiance-0.1.6-alpha-fabric-1.21.4-windows.jar')
+    implementation "org.yaml:snakeyaml:2.5"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+processResources {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') { expand version: version }
+}
+
+// Runs the real remapped jars (Radiance does not survive Loom's dev remapping).
+dependencies {
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    if (!project.hasProperty('noRadiance')) productionRuntimeMods files('libs/Radiance-0.1.6-alpha-fabric-1.21.4-windows.jar')
+}
+tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    runDir = file(project.findProperty('dir') ?: 'run')
+    jvmArgs.add('-Xmx7G')
+    if (project.hasProperty('autotest')) jvmArgs.add("-Dhyperarmor.autotest=${project.autotest}".toString())
+    if (project.hasProperty('clip')) jvmArgs.add("-Dhyperarmor.clip=${project.clip}".toString())
+    if (project.hasProperty('time')) jvmArgs.add("-Dhyperarmor.time=${project.time}".toString())
+    if (project.hasProperty('replay')) jvmArgs.add("-Dhyperarmor.replay=${project.replay}".toString())
+    programArgs.addAll('--width', '1920', '--height', '1080', '--username', 'HyperarmorTest')
+}

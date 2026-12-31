@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "TUT",
+  "TIT"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "T": "minecraft:quartz",
+  "U": "minecraft:quartz_block"
+ },
+ "result": {
+  "id": "hyperarmor:quartz_helm",
+  "count": 1
+ }
+}

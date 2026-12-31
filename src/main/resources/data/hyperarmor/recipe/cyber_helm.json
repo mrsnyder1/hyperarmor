@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "IBI",
+  "EOE"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:iron_block",
+  "O": "minecraft:obsidian",
+  "E": "minecraft:redstone"
+ },
+ "result": {
+  "id": "hyperarmor:cyber_helm",
+  "count": 1
+ }
+}

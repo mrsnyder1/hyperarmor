@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "hyperarmor",
+  "version": "${version}",
+  "name": "Hyperarmor",
+  "description": "Nine highly detailed suits of armour, each with its own fighting style, path traced in real time by Radiance.",
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.hyperarmor.Hyperarmor"
+    ],
+    "client": [
+      "dev.hyperarmor.client.HyperarmorClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "hyperarmor.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "fabric-api": "*",
+    "minecraft": "1.21.4"
+  },
+  "icon": "assets/hyperarmor/icon.png",
+  "recommends": {
+    "radiance": "0.1.6-alpha"
+  }
+}

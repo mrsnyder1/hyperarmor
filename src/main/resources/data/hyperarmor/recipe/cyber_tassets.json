@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "IEI",
+  "CWC",
+  "I I"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "C": "minecraft:chain",
+  "E": "minecraft:redstone",
+  "W": "minecraft:black_wool"
+ },
+ "result": {
+  "id": "hyperarmor:cyber_tassets",
+  "count": 1
+ }
+}

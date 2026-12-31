@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "OGO",
+  "IWI",
+  "O O"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "G": "minecraft:gold_ingot",
+  "O": "minecraft:obsidian",
+  "W": "minecraft:black_wool"
+ },
+ "result": {
+  "id": "hyperarmor:dread_tassets",
+  "count": 1
+ }
+}

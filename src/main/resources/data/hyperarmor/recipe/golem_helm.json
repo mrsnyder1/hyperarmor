@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "YXY",
+  "YEY"
+ ],
+ "key": {
+  "E": "minecraft:redstone",
+  "Y": "minecraft:mossy_cobblestone",
+  "X": "minecraft:moss_block"
+ },
+ "result": {
+  "id": "hyperarmor:golem_helm",
+  "count": 1
+ }
+}

@@ -1,0 +1,64 @@
+#ifndef ADV_ENVIRONMENT_PARAMETERS_GLSL
+#define ADV_ENVIRONMENT_PARAMETERS_GLSL
+
+#ifndef ADV_SUN_RADIANCE
+#    define ADV_SUN_RADIANCE vec3(1.0)
+#endif
+#ifndef ADV_MOON_RADIANCE
+#    define ADV_MOON_RADIANCE vec3(0.016, 0.02, 0.04)
+#endif
+#ifndef ADV_SUN_INDIRECT_LIGHT_MULTIPLIER
+#    define ADV_SUN_INDIRECT_LIGHT_MULTIPLIER 2.0
+#endif
+#ifndef ADV_MOON_INDIRECT_LIGHT_MULTIPLIER
+#    define ADV_MOON_INDIRECT_LIGHT_MULTIPLIER 8.0
+#endif
+#ifndef ADV_INDIRECT_LIGHT_STRENGTH
+#    define ADV_INDIRECT_LIGHT_STRENGTH 1.0
+#endif
+#ifndef ADV_BASIC_RADIANCE
+#    define ADV_BASIC_RADIANCE 0.0001
+#endif
+#ifndef ADV_ATMOSPHERE_RG
+#    define ADV_ATMOSPHERE_RG 6360000.0
+#endif
+#ifndef ADV_ATMOSPHERE_RT
+#    define ADV_ATMOSPHERE_RT 6460000.0
+#endif
+#ifndef ADV_ATMOSPHERE_HR
+#    define ADV_ATMOSPHERE_HR 8000.0
+#endif
+#ifndef ADV_ATMOSPHERE_HM
+#    define ADV_ATMOSPHERE_HM 1200.0
+#endif
+#ifndef ADV_ATMOSPHERE_BETA_R
+#    define ADV_ATMOSPHERE_BETA_R vec3(0.000005802, 0.000013558, 0.0000331)
+#endif
+#ifndef ADV_ATMOSPHERE_BETA_M
+#    define ADV_ATMOSPHERE_BETA_M vec3(0.000003996)
+#endif
+#ifndef ADV_ATMOSPHERE_OZONE_ABSORPTION
+#    define ADV_ATMOSPHERE_OZONE_ABSORPTION vec3(0.000000650, 0.000001881, 0.000000085)
+#endif
+#ifndef ADV_ATMOSPHERE_MIE_G
+#    define ADV_ATMOSPHERE_MIE_G 0.8
+#endif
+#ifndef ADV_ATMOSPHERE_MIN_VIEW_COS
+#    define ADV_ATMOSPHERE_MIN_VIEW_COS 0.02
+#endif
+
+#ifndef WORLD_LOOK
+#    define WORLD_LOOK 1.0
+#endif
+
+// Sunlight, visible sky and shadow fill of the bright world look.
+const vec3 WORLD_LOOK_SUN = mix(vec3(1.0), vec3(1.34, 1.20, 1.04), float(WORLD_LOOK));
+const vec3 WORLD_LOOK_SKY = mix(vec3(1.0), vec3(1.45, 1.75, 1.75), float(WORLD_LOOK));
+const vec3 WORLD_LOOK_FILL = mix(vec3(1.0), vec3(1.60, 1.57, 1.54), float(WORLD_LOOK));
+const float WORLD_LOOK_FILL_NEUTRAL = 0.55 * float(WORLD_LOOK);
+const float WORLD_LOOK_HAZE = mix(1.0, 0.32, float(WORLD_LOOK));
+
+const float ADV_ENVIRONMENT_MAX_DISTANCE = 1000.0;
+const vec3 ADV_ENVIRONMENT_AMBIENT = vec3(ADV_BASIC_RADIANCE);
+
+#endif

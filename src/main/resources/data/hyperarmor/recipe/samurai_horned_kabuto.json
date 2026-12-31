@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "hyperarmor:samurai_kabuto",
+  "minecraft:bone",
+  "minecraft:bone",
+  "minecraft:black_dye"
+ ],
+ "result": {
+  "id": "hyperarmor:samurai_horned_kabuto",
+  "count": 1
+ }
+}

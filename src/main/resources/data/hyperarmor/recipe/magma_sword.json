@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " V ",
+  " Z ",
+  "ILI"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "L": "minecraft:leather",
+  "V": "minecraft:magma_block",
+  "Z": "minecraft:blaze_rod"
+ },
+ "result": {
+  "id": "hyperarmor:magma_sword",
+  "count": 1
+ }
+}

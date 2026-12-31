@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "GPG",
+  "GCG",
+  "L L"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "C": "minecraft:chain",
+  "P": "minecraft:gold_block",
+  "L": "minecraft:leather"
+ },
+ "result": {
+  "id": "hyperarmor:gilded_tassets",
+  "count": 1
+ }
+}

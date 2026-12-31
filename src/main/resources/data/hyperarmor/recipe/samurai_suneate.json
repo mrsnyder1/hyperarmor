@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "S S",
+  "IBI"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:iron_block",
+  "S": "minecraft:red_wool"
+ },
+ "result": {
+  "id": "hyperarmor:samurai_suneate",
+  "count": 1
+ }
+}

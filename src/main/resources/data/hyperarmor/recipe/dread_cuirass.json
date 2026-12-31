@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "O O",
+  "GEG",
+  "OWO"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "O": "minecraft:obsidian",
+  "E": "minecraft:redstone",
+  "W": "minecraft:black_wool"
+ },
+ "result": {
+  "id": "hyperarmor:dread_cuirass",
+  "count": 1
+ }
+}

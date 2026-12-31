@@ -1,0 +1,38 @@
+Files in this folder belong to Hyperarmor (GPL-3.0). They are new, or changed versions of files from Radiance's
+"Advanced" shader pack 0.1.6-alpha by the Radiance authors (GPL-3.0, https://github.com/Minecraft-Radiance).
+Changed December 2026: armour, crystal, quartz and lava materials.
+
+configs.json
+core/bindings.glsl
+environment/atmosphere/sky.frag
+environment/celestial.glsl
+environment/parameters.glsl
+lang/en_us.lang
+lang/zh_cn.lang
+lighting/car_lamps.glsl (new)
+output/environment.glsl
+output/pixel.glsl
+output/post/car_water.frag (new)
+output/post/lens.frag (new)
+path/direct.glsl
+path/direct.rgen
+path/indirect/surface.glsl
+path/indirect/trace.glsl
+path/primary/resolve.rgen
+path/primary/segment.inc.glsl
+path/transmission/continue.rgen
+path/transmission/shade.glsl
+scene/hit/primary.rahit
+scene/hit/transport.rahit
+scene/materials/any_hit.glsl
+scene/materials/car.glsl (new)
+scene/materials/car_rain.glsl (new)
+scene/materials/car_window.glsl (new)
+scene/materials/car_wipers.glsl (new)
+scene/materials/crystal.glsl (new)
+scene/materials/labpbr.glsl
+scene/materials/quartz.glsl (new)
+scene/materials/water.glsl
+scene/materials/wetness.glsl
+scene/surface.glsl
+volume/direct.rgen

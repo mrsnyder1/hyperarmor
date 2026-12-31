@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "Y Y",
+  "YJY"
+ ],
+ "key": {
+  "Y": "minecraft:mossy_cobblestone",
+  "J": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "hyperarmor:golem_greaves",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "T T",
+  "ULU"
+ ],
+ "key": {
+  "L": "minecraft:leather",
+  "T": "minecraft:quartz",
+  "U": "minecraft:quartz_block"
+ },
+ "result": {
+  "id": "hyperarmor:quartz_greaves",
+  "count": 1
+ }
+}

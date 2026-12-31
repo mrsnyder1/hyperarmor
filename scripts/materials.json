@@ -1,0 +1,445 @@
+{
+ "_": "tile = metres one texture repeat covers (0 = the UVs are already 0..1)",
+ "lacquer_black": {
+  "tex": "lacquer_black",
+  "tile": 0.25
+ },
+ "lacquer_red": {
+  "tex": "lacquer_red",
+  "tile": 0.25
+ },
+ "candy_red": {
+  "tex": "candy_red",
+  "tile": 0.2
+ },
+ "mask": {
+  "tex": "lacquer_black",
+  "tile": 0.18
+ },
+ "horn": {
+  "tex": "lacquer_black",
+  "tile": 0.35
+ },
+ "steel": {
+  "tex": "steel",
+  "tile": 0.1
+ },
+ "gunmetal": {
+  "tex": "gunmetal",
+  "tile": 0.15
+ },
+ "gold": {
+  "tex": "gold",
+  "tile": 0.12
+ },
+ "engraved_gold": {
+  "tex": "engraved_gold",
+  "tile": 0.085
+ },
+ "engraved_silver": {
+  "tex": "engraved_silver",
+  "tile": 0.1
+ },
+ "engraved_black": {
+  "tex": "engraved_black",
+  "tile": 0.09
+ },
+ "brocade": {
+  "tex": "brocade",
+  "tile": 0.24
+ },
+ "cloth_black": {
+  "tex": "cloth_black",
+  "tile": 0.2
+ },
+ "leather": {
+  "tex": "leather",
+  "tile": 0.09
+ },
+ "rayskin": {
+  "tex": "rayskin",
+  "tile": 0.035
+ },
+ "cord_red": {
+  "tex": "cord_red",
+  "tile": 0.012
+ },
+ "cord_black": {
+  "tex": "cord_black",
+  "tile": 0.012
+ },
+ "cord_wine": {
+  "tex": "cord_wine",
+  "tile": 0.012
+ },
+ "straw": {
+  "tex": "cord_red",
+  "tile": 0.012,
+  "plain": [
+   0.36,
+   0.25,
+   0.12
+  ],
+  "rough": 0.75
+ },
+ "mon_gold": {
+  "tex": "mon_gold",
+  "tile": 0
+ },
+ "blade": {
+  "tex": "blade",
+  "tile": 0
+ },
+ "crystal": {
+  "plain": [
+   0.94,
+   0.965,
+   1.0
+  ],
+  "rough": 0.012,
+  "metal": 1,
+  "kind": 8
+ },
+ "chrome": {
+  "plain": [
+   0.8,
+   0.81,
+   0.83
+  ],
+  "rough": 0.055,
+  "metal": 1,
+  "kind": 9
+ },
+ "mirror": {
+  "plain": [
+   0.9,
+   0.905,
+   0.915
+  ],
+  "rough": 0.025,
+  "metal": 1,
+  "kind": 9
+ },
+ "chrome_dark": {
+  "plain": [
+   0.1,
+   0.104,
+   0.112
+  ],
+  "rough": 0.09,
+  "metal": 1
+ },
+ "mail": {
+  "plain": [
+   0.42,
+   0.43,
+   0.45
+  ],
+  "rough": 0.16,
+  "metal": 1
+ },
+ "void": {
+  "plain": [
+   0.001,
+   0.001,
+   0.001
+  ],
+  "rough": 0.9
+ },
+ "undersuit": {
+  "tex": "foil",
+  "tile": 0.22,
+  "kind": 9
+ },
+ "crinkle": {
+  "tex": "crinkle",
+  "tile": 0.16,
+  "kind": 9
+ },
+ "foil": {
+  "tex": "foil",
+  "tile": 0.45,
+  "kind": 9
+ },
+ "oldgold": {
+  "tex": "oldgold",
+  "tile": 0.42,
+  "kind": 9
+ },
+ "oldgold_dark": {
+  "tex": "oldgold_dark",
+  "tile": 0.36,
+  "kind": 9
+ },
+ "goldrim": {
+  "plain": [
+   0.82,
+   0.655,
+   0.4
+  ],
+  "rough": 0.085,
+  "metal": 1,
+  "kind": 9
+ },
+ "goldmail": {
+  "plain": [
+   0.55,
+   0.41,
+   0.23
+  ],
+  "rough": 0.2,
+  "metal": 1,
+  "kind": 9
+ },
+ "strap": {
+  "tex": "strap",
+  "tile": 0.16
+ },
+ "burlap": {
+  "tex": "burlap",
+  "tile": 0.8
+ },
+ "thread": {
+  "plain": [
+   0.3,
+   0.21,
+   0.11
+  ],
+  "rough": 0.8
+ },
+ "blacksteel": {
+  "tex": "blacksteel",
+  "tile": 0.5,
+  "kind": 9
+ },
+ "blacksteel_dark": {
+  "tex": "blacksteel_dark",
+  "tile": 0.42,
+  "kind": 9
+ },
+ "trimgold": {
+  "tex": "trimgold",
+  "tile": 0.4,
+  "kind": 9
+ },
+ "agold": {
+  "plain": [
+   0.43,
+   0.27,
+   0.108
+  ],
+  "rough": 0.15,
+  "metal": 1,
+  "kind": 9
+ },
+ "bronze": {
+  "plain": [
+   0.15,
+   0.092,
+   0.046
+  ],
+  "rough": 0.24,
+  "metal": 1,
+  "kind": 9
+ },
+ "blackrim": {
+  "plain": [
+   0.045,
+   0.042,
+   0.042
+  ],
+  "rough": 0.1,
+  "metal": 1,
+  "kind": 9
+ },
+ "damask": {
+  "tex": "damask",
+  "tile": 0.44
+ },
+ "blackstrap": {
+  "tex": "blackstrap",
+  "tile": 0.16
+ },
+ "ember": {
+  "plain": [
+   1.0,
+   0.022,
+   0.01
+  ],
+  "rough": 0.2,
+  "kind": 10
+ },
+ "garnet": {
+  "plain": [
+   0.02,
+   0.0004,
+   0.0003
+  ],
+  "rough": 0.03,
+  "kind": 10
+ },
+ "emerald": {
+  "tex": "emerald",
+  "tile": 0.5,
+  "kind": 11
+ },
+ "emerald_dark": {
+  "tex": "emerald_dark",
+  "tile": 0.45,
+  "kind": 11
+ },
+ "emerald_vein": {
+  "tex": "emerald_vein",
+  "tile": 0.62,
+  "kind": 11
+ },
+ "rosegold": {
+  "tex": "rosegold",
+  "tile": 0.4,
+  "kind": 9
+ },
+ "rosegoldrim": {
+  "plain": [
+   0.67,
+   0.42,
+   0.28
+  ],
+  "rough": 0.085,
+  "metal": 1,
+  "kind": 9
+ },
+ "umber": {
+  "tex": "umber",
+  "tile": 0.16
+ },
+ "darkmail": {
+  "plain": [
+   0.115,
+   0.108,
+   0.1
+  ],
+  "rough": 0.2,
+  "metal": 1,
+  "kind": 9
+ },
+ "ink": {
+  "plain": [
+   0.0006,
+   0.0008,
+   0.0007
+  ],
+  "rough": 0.95
+ },
+ "greencloth": {
+  "plain": [
+   0.012,
+   0.085,
+   0.05
+  ],
+  "rough": 0.75
+ },
+ "emcape": {
+  "tex": "emcape",
+  "tile": 0
+ },
+ "emtabard": {
+  "tex": "emtabard",
+  "tile": 0
+ },
+ "emeraldgem": {
+  "plain": [
+   0.03,
+   0.42,
+   0.17
+  ],
+  "rough": 0.045,
+  "metal": 0.6,
+  "kind": 9
+ },
+ "jade": {
+  "tex": "jade",
+  "tile": 0.3,
+  "kind": 9
+ },
+ "jadeedge": {
+  "plain": [
+   0.42,
+   0.56,
+   0.47
+  ],
+  "rough": 0.12,
+  "metal": 0.6,
+  "kind": 9
+ },
+ "eye_white": {
+  "plain": [
+   0.3,
+   0.27,
+   0.25
+  ],
+  "rough": 0.06
+ },
+ "eye_iris": {
+  "plain": [
+   0.1,
+   0.012,
+   0.006
+  ],
+  "rough": 0.05
+ },
+ "eye_pupil": {
+  "plain": [
+   0.002,
+   0.002,
+   0.002
+  ],
+  "rough": 0.04
+ },
+ "quartz": {"plain": [0.68, 0.745, 0.75], "rough": 0.035, "metal": 0.42, "kind": 12},
+ "quartzclear": {"plain": [0.63, 0.685, 0.69], "rough": 0.03, "metal": 0.70, "kind": 12},
+ "quartzsmoke": {"plain": [0.36, 0.33, 0.31], "rough": 0.03, "metal": 0.95, "kind": 12},
+ "quartzrim": {"plain": [0.78, 0.845, 0.85], "rough": 0.04, "metal": 0.12, "kind": 12},
+ "glassteel": {"plain": [0.36, 0.335, 0.315], "rough": 0.10, "metal": 1, "kind": 9},
+ "glassteel_dark": {"plain": [0.16, 0.15, 0.145], "rough": 0.1, "metal": 1, "kind": 9},
+ "paleleather": {"tex": "umber", "tile": 0.16, "plain": [0.34, 0.285, 0.215], "rough": 0.6},
+ "qbronze": {"tex": "oldgold", "tile": 0.36, "plain": [0.20, 0.140, 0.085], "rough": 0.24, "metal": 1, "kind": 9},
+ "qblade": {"tex": "steel", "tile": 0.18, "kind": 9},
+ "qblade_dark": {"tex": "blacksteel", "tile": 0.4, "kind": 9},
+ "greymail": {"plain": [0.19, 0.18, 0.17], "rough": 0.2, "metal": 1, "kind": 9},
+ "smokeglass": {"tex": "smokeglass", "tile": 0, "kind": 12},
+ "magmasteel": {"tex": "magmasteel", "tile": 0.5, "kind": 13},
+ "magmasteel_dark": {"tex": "magmasteel_dark", "tile": 0.45, "kind": 13},
+ "magmacrack": {"tex": "magmacrack", "tile": 0.42, "kind": 13},
+ "lavaflow": {"tex": "lavaflow", "tile": 0, "kind": 13},
+ "lavapool": {"tex": "lavapool", "tile": 0.26, "kind": 13},
+ "molten": {"plain": [1.0, 0.40, 0.07], "rough": 0.4, "metal": 1.0, "kind": 13},
+ "hotrim": {"plain": [0.75, 0.10, 0.015], "rough": 0.4, "metal": 0.27, "kind": 13},
+ "magmarim": {"plain": [0.060, 0.056, 0.054], "rough": 0.17, "metal": 1, "kind": 9},
+ "bloodcloth": {"tex": "bloodcloth", "tile": 0.8},
+ "cybersteel": {"tex": "cybersteel", "tile": 0.34, "kind": 9},
+ "cyberdark": {"tex": "cyberdark", "tile": 0.34, "kind": 9},
+ "cyberblack": {"tex": "cyberblack", "tile": 0.30},
+ "cybronze": {"tex": "cybronze", "tile": 0.34, "kind": 9},
+ "cyrubber": {"tex": "cyrubber", "tile": 0.06},
+ "cyblade": {"tex": "cyblade", "tile": 0, "kind": 9},
+ "cychrome": {"plain": [0.62, 0.64, 0.67], "rough": 0.10, "metal": 1, "kind": 9},
+ "cyamber": {"plain": [0.30, 0.160, 0.042], "rough": 0.24, "metal": 1, "kind": 9},
+ "cywhite": {"plain": [0.62, 0.64, 0.66], "rough": 0.5},
+ "cyglow": {"plain": [0.10, 0.62, 1.0], "rough": 0.12, "kind": 10},
+ "golemrock": {"tex": "golemrock", "tile": 0.42},
+ "golemgreen": {"tex": "golemgreen", "tile": 0.42},
+ "golemochre": {"tex": "golemochre", "tile": 0.42},
+ "golempale": {"tex": "golempale", "tile": 0.42},
+ "mossdark": {"plain": [0.022, 0.07, 0.008], "rough": 0.62},
+ "mossmid": {"plain": [0.05, 0.145, 0.013], "rough": 0.55},
+ "mosslight": {"plain": [0.11, 0.255, 0.022], "rough": 0.5},
+ "grassdark": {"plain": [0.06, 0.15, 0.012], "rough": 0.5},
+ "grass": {"plain": [0.125, 0.27, 0.022], "rough": 0.48},
+ "grasslight": {"plain": [0.215, 0.39, 0.04], "rough": 0.46},
+ "sprigleaf": {"plain": [0.13, 0.33, 0.05], "rough": 0.42},
+ "stem": {"plain": [0.085, 0.11, 0.03], "rough": 0.6},
+ "petal": {"plain": [0.8, 0.76, 0.68], "rough": 0.55},
+ "pollen": {"plain": [0.75, 0.33, 0.03], "rough": 0.6},
+ "golemeye": {"plain": [1.0, 0.055, 0.018], "rough": 0.15, "kind": 10},
+ "golempupil": {"plain": [1.0, 0.55, 0.42], "rough": 0.15, "kind": 10}
+}

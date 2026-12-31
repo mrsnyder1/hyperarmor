@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "TLT",
+  "CUC",
+  "T T"
+ ],
+ "key": {
+  "C": "minecraft:chain",
+  "L": "minecraft:leather",
+  "T": "minecraft:quartz",
+  "U": "minecraft:quartz_block"
+ },
+ "result": {
+  "id": "hyperarmor:quartz_tassets",
+  "count": 1
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "G G",
+  "P P"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "P": "minecraft:gold_block"
+ },
+ "result": {
+  "id": "hyperarmor:gilded_greaves",
+  "count": 1
+ }
+}

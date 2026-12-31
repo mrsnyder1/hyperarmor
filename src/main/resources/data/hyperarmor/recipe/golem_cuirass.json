@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "Y Y",
+  "JEJ",
+  "YXY"
+ ],
+ "key": {
+  "E": "minecraft:redstone",
+  "Y": "minecraft:mossy_cobblestone",
+  "X": "minecraft:moss_block",
+  "J": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "hyperarmor:golem_cuirass",
+  "count": 1
+ }
+}
