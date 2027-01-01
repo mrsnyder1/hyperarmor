@@ -65,7 +65,7 @@ public final class Swordplay {
         /** Full, it breathes. */
         float warmth() { return shownFed * (1 - .20f * MathHelper.clamp((shownFed - .92f) / .08f, 0, 1) * (.5f + .5f * MathHelper.sin((now() / 1_000_000L % 3400) / 3400f * MathHelper.TAU))); }
 
-        long now() { return System.nanoTime(); }
+        long now() { return Clock.now(); }
         boolean broken() { return now() < brokenUntil; }
 
         /** Seconds since the last step, leap or charge. */
@@ -141,6 +141,9 @@ public final class Swordplay {
 
     private Swordplay() {}
 
+    /** Somebody has skipped to another place in a replay: strokes begun on the way there are not going on. */
+    static void skipped() { VIEWS.values().forEach(v -> v.cut = null); }
+
     static View view(Entity e) { return VIEWS.computeIfAbsent(e.getId(), k -> new View()); }
 
     static Fighter me() { return ME; }
@@ -215,7 +218,7 @@ public final class Swordplay {
     static void step(ClientPlayerEntity p) {
         if (!p.isOnGround() || !ME.step()) return;
         send(Wire.Action.STEP);
-        view(p).stepStart = System.nanoTime();
+        view(p).stepStart = Clock.now();
         if (ME.school == School.ZERO) {      // straight ahead, or where the keys point
             View v = view(p);
             v.cut = null;

@@ -26,7 +26,7 @@ final class Echo {
 
     final int owner, id = next++ & 0xFFFF;
     final Vec3d at;
-    private final long start = System.nanoTime();
+    private final long start = Clock.now();
     private final float[] corners;
     private int handle = -1;
 
@@ -60,7 +60,7 @@ final class Echo {
         WISHES.clear();
     }
 
-    private float age() { return (System.nanoTime() - start) / 1e9f; }
+    private float age() { return (Clock.now() - start) / 1e9f; }
 
     /** Bright when it is left, then darker as it falls apart. */
     float glow() { return .56f - .30f * age() / GONE; }

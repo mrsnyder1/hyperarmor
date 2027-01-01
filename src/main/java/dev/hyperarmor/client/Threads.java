@@ -14,7 +14,7 @@ final class Threads {
     static final Map<Integer, Threads> ALL = new HashMap<>();
 
     final int target;
-    private final long start = System.nanoTime();
+    private final long start = Clock.now();
     private int handle = -1;
 
     private Threads(int target) { this.target = target; }
@@ -24,7 +24,7 @@ final class Threads {
         if (old != null) old.drop();
     }
 
-    float age() { return (System.nanoTime() - start) / 1e9f; }
+    float age() { return (Clock.now() - start) / 1e9f; }
 
     boolean over() { return age() > GONE; }
 

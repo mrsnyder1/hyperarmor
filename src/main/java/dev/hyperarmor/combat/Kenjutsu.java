@@ -133,6 +133,7 @@ public final class Kenjutsu {
                 fighter.rest();
                 return;
             }
+            if (player.age % 40 == 0 && fighter.cut == null && fighter.broken <= 0) send(Wire.State.SYNC);      // for recordings, which may begin at any time and only know what is said after that
             fighter.aloft = !player.isOnGround() && !player.isTouchingWater() && !player.getAbilities().flying;
             fighter.tick(this);
             if (fighter.school == School.KNIGHT) {
@@ -609,6 +610,9 @@ public final class Kenjutsu {
         }
     }
 
+    /** Is that the server on which the Flashback mod plays a recording? Whatever anybody does there has been done, and must not be done again. */
+    public static boolean recording(net.minecraft.server.MinecraftServer server) { return server != null && server.getClass().getName().startsWith("com.moulberry.flashback."); }
+
     public static void register() {
         PayloadTypeRegistry.playC2S().register(Wire.Action.ID, Wire.Action.CODEC);
         PayloadTypeRegistry.playS2C().register(Wire.State.ID, Wire.State.CODEC);
@@ -619,7 +623,9 @@ public final class Kenjutsu {
         PayloadTypeRegistry.playS2C().register(Wire.Marks.ID, Wire.Marks.CODEC);
         PayloadTypeRegistry.playS2C().register(Wire.Slash.ID, Wire.Slash.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Wire.Action.ID, (action, context) -> act(context.player(), action.what()));
-        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerManager().getPlayerList().forEach(p -> of(p).tick()));
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (!recording(server)) server.getPlayerManager().getPlayerList().forEach(p -> of(p).tick());
+        });
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(Kenjutsu::allow);
         EntityTrackingEvents.START_TRACKING.register((entity, watcher) -> {
             if (entity instanceof ServerPlayerEntity p && DUELISTS.get(p.getUuid()) instanceof Duelist d && d.active) d.tell(watcher, d.state(Wire.State.SYNC));

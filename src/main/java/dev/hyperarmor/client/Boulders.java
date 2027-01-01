@@ -47,7 +47,7 @@ final class Boulders {
         FLIGHTS.removeIf(f -> f.owner == owner);
         ClientWorld world = MinecraftClient.getInstance().world;
         if (world == null) return;
-        long now = System.nanoTime();
+        long now = Clock.now();
         if (flight > 0) {
             Vec3d way = to.subtract(from).normalize();
             FLIGHTS.add(new Flight(id(), owner, from, to, flight / 20f, now, new Quaternionf().rotationXYZ(now % 7, now % 5, 0), (float) way.z, (float) -way.x));
@@ -64,7 +64,7 @@ final class Boulders {
         Long last = SEEN.put(e.getId(), cutStart);
         if (last != null && last == cutStart) return;
         ClientWorld world = (ClientWorld) e.getWorld();
-        long now = System.nanoTime();
+        long now = Clock.now();
         if (cut == Cut.POUND) {
             circle(world, e.getId(), e.getPos().add(Vec3d.fromPolar(0, e.getYaw()).multiply(1.25 * HyperarmorClient.size(e))), .85f, 8, .55f, .60f, now, 1.1f);
             return;
@@ -89,7 +89,7 @@ final class Boulders {
     }
 
     static List<Shown> all() {
-        long now = System.nanoTime();
+        long now = Clock.now();
         List<Shown> all = new ArrayList<>();
         FLIGHTS.removeIf(f -> now - f.start > (f.lasts + .5f) * 1e9);
         CRAGS.removeIf(c -> now - c.rises > (UP + c.stays + DOWN) * 1e9);

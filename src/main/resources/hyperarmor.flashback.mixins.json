@@ -1,0 +1,1 @@
+{ "required": true, "package": "dev.hyperarmor.mixin.flashback", "plugin": "dev.hyperarmor.plugin.FlashbackPlugin", "compatibilityLevel": "JAVA_21", "client": ["EditorRendererMixin", "ExportJobMixin", "PresentedSurfaceMixin", "ReplayCameraMixin", "ReplayUIMixin", "ServerClockAccessor"], "injectors": { "defaultRequire": 1 } }

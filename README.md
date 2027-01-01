@@ -1,4 +1,4 @@
-# Hyperarmor 0.18.0: source
+# Hyperarmor 0.18.1: source
 
 GPL-3.0, see CREDITS.md. `pack/` holds the shader files; `src/main/resources/pack.zip` is the same folder zipped.
 

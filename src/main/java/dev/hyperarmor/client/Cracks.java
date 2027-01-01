@@ -99,7 +99,7 @@ final class Cracks {
     /** The renderer has thrown all geometry away with the world. */
     static void forget() { ALL.clear(); }
 
-    private float age() { return (System.nanoTime() - start) / 1e9f - dev.hyperarmor.combat.Cut.EXECUTION.hit / 20f; }
+    private float age() { return (Clock.now() - start) / 1e9f - dev.hyperarmor.combat.Cut.EXECUTION.hit / 20f; }
 
     /** 0-1: creeping, then a flare, then dying down. */
     float glow() {

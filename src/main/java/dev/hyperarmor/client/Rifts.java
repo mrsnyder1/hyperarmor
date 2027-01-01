@@ -108,7 +108,7 @@ final class Rifts {
     static void rock(int from, Vec3d to, int ticks) {
         ClientWorld w = MinecraftClient.getInstance().world;
         if (w == null || !(w.getEntityById(from) instanceof LivingEntity e)) return;
-        Rifts r = new Rifts(e, System.nanoTime(), 0);
+        Rifts r = new Rifts(e, Clock.now(), 0);
         r.to = to.subtract(r.at);
         r.flight = ticks / 20f;
         ALL.add(r);
@@ -126,7 +126,7 @@ final class Rifts {
         TRAILS.clear();
     }
 
-    private float age() { return (System.nanoTime() - start) / 1e9f; }
+    private float age() { return (Clock.now() - start) / 1e9f; }
 
     /** Below 0 the stream skins over (see CAR_LAVA): hot when it opens, dark before it closes. */
     float temper() {

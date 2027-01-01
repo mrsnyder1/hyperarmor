@@ -18,6 +18,10 @@
     {
       "config": "hyperarmor.client.mixins.json",
       "environment": "client"
+    },
+    {
+      "config": "hyperarmor.flashback.mixins.json",
+      "environment": "client"
     }
   ],
   "depends": {

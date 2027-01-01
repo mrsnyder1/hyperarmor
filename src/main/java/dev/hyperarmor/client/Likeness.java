@@ -19,7 +19,7 @@ final class Likeness {
     final List<Part> parts = new ArrayList<>();
     Vec3d at;
     int light;
-    private final long start = System.nanoTime();
+    private final long start = Clock.now();
 
     private Likeness(int owner) { this.owner = owner; }
 
@@ -31,7 +31,7 @@ final class Likeness {
     static Likeness empty(int owner) { return ALL.get(owner) instanceof Likeness l && l.at == null ? l : null; }
 
     static List<Likeness> all() {
-        ALL.values().removeIf(l -> System.nanoTime() - l.start > LASTS);
+        ALL.values().removeIf(l -> Clock.now() - l.start > LASTS);
         return ALL.values().stream().filter(l -> l.at != null).toList();
     }
 

@@ -37,10 +37,10 @@ final class Lines {
         count = MathHelper.clamp(count, 0, l.born.length);
         MinecraftClient client = MinecraftClient.getInstance();
         if (l.count == 0 && client.world != null && client.world.getEntityById(entity) instanceof Entity e && client.player != null) l.facing = (float) Math.atan2(client.player.getX() - e.getX(), client.player.getZ() - e.getZ());
-        for (int i = l.count; i < count; i++) l.born[i] = System.nanoTime();
+        for (int i = l.count; i < count; i++) l.born[i] = Clock.now();
         if (count < l.count) {
             l.was = l.count;
-            l.left = System.nanoTime();
+            l.left = Clock.now();
         }
         l.count = count;
         l.settled = false;
@@ -51,12 +51,12 @@ final class Lines {
         MinecraftClient client = MinecraftClient.getInstance();
         float turn = client.world != null && client.world.getEntityById(entity) instanceof Entity e && client.player != null ? (float) Math.atan2(client.player.getX() - e.getX(), client.player.getZ() - e.getZ()) : 0;
         int k = l.cuts++;
-        l.slashes.add(new Slash(System.nanoTime(), ticks / 20f, turn + ((k * 37 + entity * 13) % 50 - 25) * .012f, (((k + entity) & 1) == 0 ? 1 : -1) * (.35f + .11f * ((k * 5 + entity) % 5)), .56f + .03f * ((k * 3 + entity) % 4)));
+        l.slashes.add(new Slash(Clock.now(), ticks / 20f, turn + ((k * 37 + entity * 13) % 50 - 25) * .012f, (((k + entity) & 1) == 0 ? 1 : -1) * (.35f + .11f * ((k * 5 + entity) % 5)), .56f + .03f * ((k * 3 + entity) % 4)));
         l.settled = false;
     }
 
     static Collection<Lines> all(net.minecraft.client.world.ClientWorld world) {
-        long now = System.nanoTime();
+        long now = Clock.now();
         ALL.values().removeIf(l -> {
             l.slashes.removeIf(s -> (now - s.start) / 1e9f > s.lasts + GONE);
             if (l.count == 0 && l.was > 0 && (now - l.left) / 1e9f > GONE) l.was = 0;
@@ -75,7 +75,7 @@ final class Lines {
 
     int upload(LivingEntity e) {
         if (settled && handle != -1) return handle;
-        long now = System.nanoTime();
+        long now = Clock.now();
         settled = slashes.isEmpty() && count > 0;
         int shown = Math.max(count, was);
         ByteBuffer b = ArmorMesh.quads((shown * 2 + slashes.size()) * STEPS * 3);

@@ -3,12 +3,12 @@ package dev.hyperarmor.client;
 import dev.hyperarmor.Hyperarmor;
 import java.util.function.BiConsumer;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.GameMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -20,7 +20,12 @@ public final class FirstPerson {
     private static float drawn;
     private static String held;
 
+    private static float trailYaw, trailPitch;
+
     private FirstPerson() {}
+
+    /** Whose arms are seen: the player's, or in a replay those of the one it is watched through. */
+    static AbstractClientPlayerEntity eyes(MinecraftClient client) { return Clock.replay() && client.getCameraEntity() instanceof AbstractClientPlayerEntity p ? p : client.player; }
 
     /** Whether this mod draws the hand instead of the game. */
     public static boolean replaces(net.minecraft.entity.player.PlayerEntity player, Hand hand, ItemStack item) {
@@ -29,9 +34,9 @@ public final class FirstPerson {
     }
 
     static void collect(MinecraftClient client, float delta, float dt, BiConsumer<String, Matrix4f> out) {
-        ClientPlayerEntity player = client.player;
+        AbstractClientPlayerEntity player = eyes(client);
         if (player == null || client.getCameraEntity() != player || !client.options.getPerspective().isFirstPerson() || client.options.hudHidden && !AutoTest.running() || player.isSleeping()
-            || client.interactionManager.getCurrentGameMode() == GameMode.SPECTATOR) return;
+            || player.isSpectator()) return;
         ItemStack main = player.getMainHandStack(), off = player.getOffHandStack();
         String suit = Hyperarmor.suit(player.getEquippedStack(EquipmentSlot.CHEST)), sword = Outfit.sword(main);
         boolean chest = suit != null, katana = sword != null;
@@ -40,7 +45,20 @@ public final class FirstPerson {
         drawn = Math.min(1, drawn + dt * 3.2f);
         boolean board = Hyperarmor.isShield(player.getStackInArm(net.minecraft.util.Arm.LEFT)), right = katana || chest && main.isEmpty();
         if (!right && !board) return;
-        float t = player.getHandSwingProgress(delta), yaw = player.getYaw(delta) - MathHelper.lerp(delta, player.lastRenderYaw, player.renderYaw), pitch = player.getPitch(delta) - MathHelper.lerp(delta, player.lastRenderPitch, player.renderPitch);
+        float t = player.getHandSwingProgress(delta), yaw, pitch;
+        if (player instanceof ClientPlayerEntity own) {
+            yaw = own.getYaw(delta) - MathHelper.lerp(delta, own.lastRenderYaw, own.renderYaw);
+            pitch = own.getPitch(delta) - MathHelper.lerp(delta, own.lastRenderPitch, own.renderPitch);
+        } else {       // the hands of somebody else come after his look by the same measure
+            float ease = 1 - (float) Math.exp(-dt * 13.9f);
+            yaw = MathHelper.wrapDegrees(player.getYaw(delta) - trailYaw);
+            pitch = player.getPitch(delta) - trailPitch;
+            if (Math.abs(yaw) > 60 || Math.abs(pitch) > 60) ease = 1;
+            trailYaw += yaw * ease;
+            trailPitch += pitch * ease;
+            yaw *= 1 - ease;
+            pitch *= 1 - ease;
+        }
         Motion m = Motion.of(player, MathHelper.lerpAngleDegrees(delta, player.prevBodyYaw, player.bodyYaw), t, delta);
         float down = (1 - drawn) * (1 - drawn), breath = MathHelper.sin((player.age + delta) * .067f);
         Matrix4f view = new Matrix4f().rotateX(-pitch * .06f * MathHelper.RADIANS_PER_DEGREE).rotateY(-yaw * .06f * MathHelper.RADIANS_PER_DEGREE).rotateY(MathHelper.PI).rotateY(m.spin);
@@ -53,7 +71,7 @@ public final class FirstPerson {
     /** Leans the wearer's own view with his strokes and shakes it a little when something hits; nothing for those who have switched the view's bobbing off. */
     public static void lean(net.minecraft.entity.Entity e, Quaternionf view) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (e != client.player || !HyperarmorClient.RADIANCE || !client.options.getBobView().getValue() || !(e instanceof ClientPlayerEntity p) || !Hyperarmor.isSword(p.getMainHandStack()) && !(Swordplay.fighting() && p.getMainHandStack().isEmpty())) return;
+        if (e != eyes(client) || !HyperarmorClient.RADIANCE || !client.options.getBobView().getValue() || !(e instanceof AbstractClientPlayerEntity p) || !Hyperarmor.isSword(p.getMainHandStack()) && !((e == client.player ? Swordplay.fighting() : Swordplay.view(e).active) && p.getMainHandStack().isEmpty())) return;
         Motion m = Motion.known(p);
         if (m != null) view.rotateZ(m.viewRoll * MathHelper.RADIANS_PER_DEGREE).rotateX(-m.viewNod * MathHelper.RADIANS_PER_DEGREE);
     }

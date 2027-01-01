@@ -63,8 +63,49 @@ final class AutoTest {
         ClientTickEvents.END_CLIENT_TICK.register(client -> tick(client, tag));
     }
 
+    private static ReplayTest replay;
+
+    static void holds(boolean guard) { holdGuard = guard; }
+
+    /** For a recording: all the suits in a row, and before them the player with somebody to strike. */
+    static void scene(MinecraftClient client) {
+        setup(client, "fight");
+        ServerPlayerEntity p = player(client);
+        ServerWorld w = p.getServerWorld();
+        String mine = suit;
+        for (int i = 0; i < SUITS.length; i++) {
+            ArmorStandEntity e = new ArmorStandEntity(EntityType.ARMOR_STAND, w);
+            e.refreshPositionAndAngles(C.x + (i - 4) * 1.4, C.y, C.z, 0, 0);
+            suit = SUITS[i];
+            equip(e, Hyperarmor.KABUTO);
+            w.spawnEntity(e);
+        }
+        suit = mine;
+        equip(p, Hyperarmor.KABUTO);
+        p.setStackInHand(Hand.MAIN_HAND, new ItemStack(sword()));
+        p.setStackInHand(Hand.OFF_HAND, new ItemStack(suit.equals("emerald") ? Hyperarmor.EMERALD_SHIELD : Items.AIR));
+        HuskEntity h = new HuskEntity(EntityType.HUSK, w);
+        h.setAiDisabled(true);
+        h.setSilent(true);
+        h.refreshPositionAndAngles(C.x, C.y, C.z + 3.6, 0, 0);
+        w.spawnEntity(h);
+        p.getAbilities().flying = false;
+        p.sendAbilitiesUpdate();
+        p.networkHandler.requestTeleport(C.x, C.y, C.z + 6, 180, 6);
+    }
+
     private static void tick(MinecraftClient client, String tag) {
         if (client.getOverlay() != null) return;
+        if (tag.startsWith("replay")) {
+            if (replay == null) replay = new ReplayTest(tag);
+            if (client.world != null && client.player != null && client.getServer() != null) replay.run(client);
+            else if (ticks == -1 && client.currentScreen instanceof TitleScreen && ++titleTicks > 40) {
+                ticks = 0;
+                if (System.getProperty("hyperarmor.replay") != null) ReplayTest.open(java.nio.file.Path.of(System.getProperty("hyperarmor.replay")));
+                else createWorld(client, tag);
+            }
+            return;
+        }
         if (client.world == null) {
             if (ticks == -1 && client.currentScreen instanceof TitleScreen && ++titleTicks > 40) {
                 if (tag.startsWith("start")) {
@@ -1367,7 +1408,7 @@ final class AutoTest {
     private static ServerPlayerEntity player(MinecraftClient client) { return client.getServer().getPlayerManager().getPlayerList().getFirst(); }
 
     private static void createWorld(MinecraftClient client, String tag) {
-        LevelInfo info = new LevelInfo("hyperarmor_" + tag, GameMode.CREATIVE, false, tag.startsWith("fight") ? Difficulty.NORMAL : Difficulty.PEACEFUL, true,
+        LevelInfo info = new LevelInfo("hyperarmor_" + tag, GameMode.CREATIVE, false, tag.startsWith("fight") || tag.startsWith("replay") ? Difficulty.NORMAL : Difficulty.PEACEFUL, true,
             new GameRules(DataConfiguration.SAFE_MODE.enabledFeatures()), DataConfiguration.SAFE_MODE);
         client.createIntegratedServerLoader().createAndStart("hyperarmor_" + tag + "_" + System.currentTimeMillis(), info,
             new GeneratorOptions(264L, false, false), WorldPresets::createTestOptions, client.currentScreen);

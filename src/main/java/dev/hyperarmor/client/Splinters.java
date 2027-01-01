@@ -27,7 +27,7 @@ final class Splinters {
     static void set(int entity, int count) {
         Splinters s = ALL.computeIfAbsent(entity, Splinters::new);
         count = MathHelper.clamp(count, 0, s.born.length);
-        for (int i = s.count; i < count; i++) s.born[i] = System.nanoTime();
+        for (int i = s.count; i < count; i++) s.born[i] = Clock.now();
         s.count = count;
         s.grown = false;
     }
@@ -50,7 +50,7 @@ final class Splinters {
 
     int upload(LivingEntity e) {
         if (grown && handle != -1) return handle;
-        long now = System.nanoTime();
+        long now = Clock.now();
         grown = true;
         Random r = Random.create(bearer * 7919L);
         ByteBuffer b = ArmorMesh.quads(count * 3 * 12);

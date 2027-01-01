@@ -71,7 +71,7 @@ final class Crystals {
 
     static void forget() { ALL.clear(); }
 
-    private float age() { return (System.nanoTime() - start) / 1e9f - Cut.BASTION.hit / 20f; }
+    private float age() { return (Clock.now() - start) / 1e9f - Cut.BASTION.hit / 20f; }
 
     /** They flash as they break out, glow faintly while they stand and flare up before they burst. */
     float glow() {

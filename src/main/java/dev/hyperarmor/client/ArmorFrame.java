@@ -53,6 +53,8 @@ public final class ArmorFrame {
     private static final double CAPE_RANGE = 48;
     private static ClientWorld world;
     private static long lastFrame;
+    private static long lastClock;
+    private static int jumps;
     /** True while Radiance collects the world's entities: then the ray traced suit replaces the simple one. */
     public static boolean collecting;
 
@@ -140,8 +142,16 @@ public final class ArmorFrame {
         long now = System.nanoTime();
         frames++;
         longest = Math.max(longest, now - lastFrame);
-        float dt = Math.min((now - lastFrame) / 1e9f, .1f), delta = context.tickCounter().getTickDelta(false);
+        long clock = Clock.now();
+        float dt = MathHelper.clamp((clock - lastClock) / 1e9f, 0, .1f), delta = context.tickCounter().getTickDelta(false);
         lastFrame = now;
+        lastClock = clock;
+        if (jumps != Clock.jumps()) {       // the cloth is hung afresh where everybody is now
+            jumps = Clock.jumps();
+            CAPES.values().forEach(Cape::drop);
+            CAPES.clear();
+            PANELS.clear();
+        }
         Wardrobe.tick();
         MinecraftClient client = MinecraftClient.getInstance();
         Vec3d eye = context.camera().getPos();
@@ -184,7 +194,7 @@ public final class ArmorFrame {
         pieces.clear();
         // Radiance takes ready-made meshes in world coordinates only, so the arms are placed at the camera and turned with it.
         Matrix4f view = new Matrix4f().rotation(context.camera().getRotation());
-        FirstPerson.collect(client, delta, dt, (bone, pose) -> pieces.add(new Piece(KEY_PREFIX | 0xFFFFFFL << 24 | id(bone), bone, -1, HAND, eye.x, eye.y, eye.z, new Matrix4f(view).mul(pose), light(client.player) | glow(client.player, bone), temper(client.player, bone))));
+        FirstPerson.collect(client, delta, dt, (bone, pose) -> pieces.add(new Piece(KEY_PREFIX | 0xFFFFFFL << 24 | id(bone), bone, -1, HAND, eye.x, eye.y, eye.z, new Matrix4f(view).mul(pose), light(FirstPerson.eyes(client)) | glow(FirstPerson.eyes(client), bone), temper(FirstPerson.eyes(client), bone))));
         queue(pieces);
         spent += System.nanoTime() - now;
     }
@@ -230,6 +240,8 @@ public final class ArmorFrame {
         Echo.fill(entity.getId(), outfit.bones(), pose, new Matrix4f(root).rotateY(HyperarmorClient.motion(state).turn()), state.bodyYaw);
         // Your own body in first person: helmet and arms only cast shadows and reflect, the rest is there when you look down, a step behind the eye.
         boolean own = entity == context.camera().getFocusedEntity() && !context.camera().isThirdPerson();
+        // A replay opens with the camera in the recorded player's head, where the rays would only meet the inside of his armour.
+        boolean within = Clock.replay() && !own && entity.getBoundingBox().expand(.45, .35, .45).contains(context.camera().getPos());
         boolean upright = !state.isSwimming && !state.isGliding && state.leaningPitch < .01f && !state.isInPose(EntityPose.SLEEPING) && outfit.robe();
         if (own && upright) root.translate(0, 0, -.33f);
         root.rotateY(HyperarmorClient.motion(state).turn());
@@ -275,7 +287,7 @@ public final class ArmorFrame {
             String part = Outfit.bone(bone);
             Matrix4f m = pose.get(part);
             if (m == null) continue;
-            int flag = !own ? WORLD : upright && SEEN_BELOW.matcher(part).matches() ? WORLD : PLAYER;
+            int flag = within ? PLAYER : !own ? WORLD : upright && SEEN_BELOW.matcher(part).matches() ? WORLD : PLAYER;
             long key = KEY_PREFIX | (long) entity.getId() << 12 | id(bone);
             boolean apron = part.equals("tabard");
             if ((apron || part.equals("cape")) && entity.squaredDistanceTo(context.camera().getPos()) < CAPE_RANGE * CAPE_RANGE) {
@@ -288,7 +300,7 @@ public final class ArmorFrame {
                 double far = to.length(), aside = to.dotProduct(Vec3d.fromPolar(context.camera().getPitch(), context.camera().getYaw()));
                 // far away, or behind the camera where only its shadow and mirror image show, fewer steps look the same
                 float rest = far > 28 || far > 4 && aside < 0 ? 1 / 40f : far > 14 ? 1 / 70f : 0;
-                pieces.add(new Piece(key, bone, cape.hang(pose, root, new Vec3d(x, y, z), entity.isOnGround(), dt, rest), flag, x, y, z, new Matrix4f(), light));
+                pieces.add(new Piece(key, bone, cape.hang(pose, root, new Vec3d(x, y, z), Motion.stands(entity), dt, rest), flag, x, y, z, new Matrix4f(), light));
                 continue;
             }
             pieces.add(new Piece(key, bone, -1, flag, x, y, z, new Matrix4f(root).mul(m), light | glow(entity, bone), temper(entity, bone)));
@@ -298,7 +310,7 @@ public final class ArmorFrame {
     private static Vec3d eye(WorldRenderContext context) { return context.camera().getPos(); }
 
     /** Where the fire in the magma knight's cracks is on its slow round: 1 to 63, read by CAR_LAVA in scene/materials/car.glsl. */
-    private static int smoulder() { return 1 + (int) (System.nanoTime() / 1_000_000L % 25_200 / 400) << 8; }
+    private static int smoulder() { return 1 + (int) (Clock.now() / 1_000_000L % 25_200 / 400) << 8; }
 
     /** How full the black knight's sword is, for the red parts of his suit; nothing for everybody else, whose red shines evenly. */
     private static int glow(LivingEntity e, String bone) {

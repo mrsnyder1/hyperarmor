@@ -126,6 +126,7 @@ public final class Motion {
     private int strokes = -1;
     private float vx, vz, bodyYaw = Float.NaN;
     private long last;
+    private int jump;
     private int world, hurt;
     private net.minecraft.item.Item held;
 
@@ -257,15 +258,17 @@ public final class Motion {
         Map<Integer, Motion> all = portrait ? PORTRAITS : ALL;
         if (all.size() > 512) all.clear();
         Motion m = all.computeIfAbsent(e.getId(), k -> new Motion());
-        if (portrait && m.last != 0 && System.nanoTime() - m.last > 300_000_000L) all.put(e.getId(), m = new Motion());      // the screen has been closed in between
+        if (portrait && m.last != 0 && Clock.now() - m.last > 300_000_000L) all.put(e.getId(), m = new Motion());      // the screen has been closed in between
         boolean fresh = portrait && m.last == 0;
         if (m.world != w) {
             m.world = w;
             m.last = 0;
         }
-        long now = System.nanoTime();
+        long now = Clock.now();
         float dt = m.last == 0 ? 0 : (now - m.last) / 1e9f;
-        if (m.last != 0 && dt < .0004f) return m;
+        boolean settle = Clock.replay() && !portrait && (m.last == 0 || m.jump != Clock.jumps());      // perhaps in a replay that stands still
+        if (m.last != 0 && dt < .0004f && !settle) return m;
+        m.jump = Clock.jumps();
         m.last = now;
         if (MinecraftClient.getInstance().isPaused()) dt = 0;
         float size = HyperarmorClient.size(e);
@@ -318,9 +321,21 @@ public final class Motion {
             for (int i = 0; i < (fresh ? 60 : 1); i++) m.advance(0, 0, 0, 0, true, fresh ? .05f : Math.min(dt, .1f), view, swing);
             return m;
         }
+        boolean ground = stands(e) || still || e.isTouchingWater() || e instanceof PlayerEntity p && p.getAbilities().flying;
+        for (int i = 0; settle && i < 40; i++) m.advance(still ? 0 : (float) (e.getX() - e.prevX) * 20 / size, still ? 0 : (float) (e.getZ() - e.prevZ) * 20 / size, (float) (e.getY() - e.prevY) * 20,
+            bodyYaw * MathHelper.RADIANS_PER_DEGREE, ground, .05f, view, swing);
         m.advance(still ? 0 : (float) (e.getX() - e.prevX) * 20 / size, still ? 0 : (float) (e.getZ() - e.prevZ) * 20 / size, (float) (e.getY() - e.prevY) * 20,
-            bodyYaw * MathHelper.RADIANS_PER_DEGREE, e.isOnGround() || still || e.isTouchingWater() || e instanceof PlayerEntity p && p.getAbilities().flying, Math.min(dt, .1f), view, swing);
+            bodyYaw * MathHelper.RADIANS_PER_DEGREE, ground, Math.min(dt, .1f), view, swing);
         return m;
+    }
+
+    /**
+     * Has he ground under his feet? The game only says so of what moves: an armour stand that was there before us never heard of any ground, and in a replay
+     * neither has anybody who stands still.
+     */
+    static boolean stands(LivingEntity e) {
+        if (e.isOnGround() || e instanceof net.minecraft.entity.decoration.ArmorStandEntity) return true;
+        return Clock.replay() && Math.abs(e.getY() - e.prevY) < .02 && e.getWorld().getBlockCollisions(e, e.getBoundingBox().offset(0, -.06, 0)).iterator().hasNext();
     }
 
     private final float[] speeds = new float[44];

@@ -29,6 +29,7 @@ public class HyperarmorClient implements ClientModInitializer {
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer.getModel() instanceof BipedEntityModel) helper.register(new SimpleArmor((FeatureRendererContext) renderer));
         });
+        Clock.register();
         ShaderPack.register();
         Swordplay.register();
         String autotest = System.getProperty("hyperarmor.autotest");
