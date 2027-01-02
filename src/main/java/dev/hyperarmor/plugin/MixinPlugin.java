@@ -14,7 +14,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
         if (mixin.endsWith("EntityProxyMixin")) return has("radiance") && !has("hypercar") && !has("hyperplane");
-        return !mixin.endsWith("EntityProxyCollectMixin") || has("radiance");
+        return !(mixin.endsWith("EntityProxyCollectMixin") || mixin.endsWith("OpenGLUiBridgeMixin") || mixin.endsWith(".WindowMixin")) || has("radiance");
     }
 
     @Override public void onLoad(String mixinPackage) {}

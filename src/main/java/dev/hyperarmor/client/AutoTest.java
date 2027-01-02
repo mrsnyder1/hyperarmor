@@ -140,6 +140,12 @@ final class AutoTest {
             client.scheduleStop();
             return;
         }
+        if (tag.startsWith("screen")) {
+            if (ScreenTest.run(client, tag, t - WARMUP)) return;
+            System.out.println("[hyperarmor] test finished");
+            client.scheduleStop();
+            return;
+        }
         if (tag.startsWith("bench")) {
             if (tag.contains("nether") ? nether(client, tag, t - WARMUP) : tag.contains("drop") ? drop(client, tag, t - WARMUP) : bench(client, tag, t - WARMUP)) return;
             System.out.println("[hyperarmor] test finished");
